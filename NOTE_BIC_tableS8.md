@@ -16,7 +16,12 @@ The appendix selects the number of groups G by minimizing
 
 where Q(G) is the GFE objective with G groups, and (footnote 12)
 
-    sigma2_hat = Q(Gmax)/(NT - Gmax T - N - K),   Gmax = 15.
+    sigma2_hat = Q(Gmax)/(NT - Gmax T - N - K).
+
+Footnote 12 gives no value for Gmax. Gmax = 15 is stated in the note to Table
+S.XI (the empirical application), and the Monte Carlo replication code
+(BIC_G3_MC.m, BIC_G10_MC.m) also uses 15; the Monte Carlo section of the
+supplement does not state it.
 
 The design has N = 90, T = 7, K = 2. Table S.VIII reports, over 100 simulated
 samples:
@@ -27,7 +32,7 @@ samples:
 ## What we first found
 
 Following (S20) and footnote 12, with sigma2_hat from each simulated sample's own
-G = 15 fit, both translations chose too many groups for G0 = 3. The Python
+G = 15 fit (Gmax = 15 as in the replication code), both translations chose too many groups for G0 = 3. The Python
 translation chose G = 6 in 90 of 100 samples and G = 5 in 10; the R translation
 chose G = 6 in 29 of 30 and G = 5 in 1. Neither chose G = 3.
 
@@ -76,7 +81,7 @@ True G0 = 3 (`output/tableS8_bic_G3.csv`):
 
 | Source of sigma2_hat | sigma2_hat | G = 3 | G = 4 | G = 5 | G = 6 | G = 7 |
 |---|---|---|---|---|---|---|
-| Each sample's own G = 15 fit, as (S20) and footnote 12 describe | 0.023 | 0 | 2 | 43 | 51 | 4 |
+| Each sample's own G = 15 fit, as (S20) and footnote 12 describe (Gmax = 15 from the code) | 0.023 | 0 | 2 | 43 | 51 | 4 |
 | G = 15 groupings from G0 = 10 samples, as `BIC_G3_MC.m` does | 0.044 | **98** | **2** | 0 | 0 | 0 |
 | True error variance | 0.032 | 15 | 76 | 9 | 0 | 0 |
 | Published (Table S.VIII) | | 98 | 2 | 0 | 0 | 0 |
